@@ -153,6 +153,19 @@
               "status": "written"
             }
           ]
+        },
+        {
+          "name": "Easy Spanish stories",
+          "posts": [
+            {
+              "slug": "easy-spanish-stories",
+              "title": "Easy Spanish Stories for Beginners (with English)",
+              "focus_keyword": "easy spanish stories",
+              "priority": "Q",
+              "book": "a-road-in-bloom",
+              "status": "written"
+            }
+          ]
         }
       ]
     },
@@ -595,6 +608,14 @@
               "focus_keyword": "fathers day messages in spanish",
               "priority": "P1",
               "book": "a-road-in-bloom",
+              "status": "written"
+            },
+            {
+              "slug": "birthday-wishes-for-mom-in-spanish",
+              "title": "Birthday Wishes for Mom in Spanish: 29 Sweet Messages",
+              "focus_keyword": "birthday wishes for mom in spanish",
+              "priority": "Q",
+              "book": "love-slowly",
               "status": "written"
             }
           ]
