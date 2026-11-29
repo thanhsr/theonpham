@@ -503,6 +503,14 @@
               "priority": "P3",
               "book": "the-mind-lies",
               "status": "written"
+            },
+            {
+              "slug": "spanish-for-construction-workers",
+              "title": "Spanish for Construction Workers: Phrases for the Job Site",
+              "focus_keyword": "spanish for construction workers",
+              "priority": "Q",
+              "book": "the-mind-lies",
+              "status": "written"
             }
           ]
         },
@@ -1194,6 +1202,19 @@
               "focus_keyword": "spanish filler words",
               "priority": "P1",
               "book": "the-mind-lies",
+              "status": "written"
+            }
+          ]
+        },
+        {
+          "name": "Quotes & captions",
+          "posts": [
+            {
+              "slug": "spanish-quotes-about-life",
+              "title": "Spanish Quotes About Life (with English Meaning)",
+              "focus_keyword": "spanish quotes about life",
+              "priority": "Q",
+              "book": "a-road-in-bloom",
               "status": "written"
             }
           ]
