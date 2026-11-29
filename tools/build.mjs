@@ -281,7 +281,16 @@ ${groups.map((g) => `<h3>${esc(g.name)}</h3><ul class="cluster-list">${g.live.ma
 
 // Interactive quiz: post.quiz = { title, questions: [{ q, options: [], answer: index, explain }] }
 // Works without JavaScript (answers sit in <details>); with JS, buttons give instant feedback and a score.
+// Stable shuffle of answer options (same order every build), so the right answer isn't always first.
+const shuffleQuiz = (x) => {
+  let h = 2166136261;
+  for (const c of x.q) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+  const idx = x.options.map((_, i) => i);
+  for (let i = idx.length - 1; i > 0; i--) { h = (Math.imul(h, 1103515245) + 12345) >>> 0; const j = h % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  return { ...x, options: idx.map((i) => x.options[i]), answer: idx.indexOf(x.answer) };
+};
 const quizBlock = (quiz) => {
+  if (quiz?.questions?.length) quiz = { ...quiz, questions: quiz.questions.map(shuffleQuiz) };
   if (!quiz?.questions?.length) return '';
   const L = 'ABCDEFGH';
   return `<section class="quiz" id="quiz" data-total="${quiz.questions.length}"><h2>${esc(quiz.title || 'Quick quiz')}</h2>
@@ -342,10 +351,10 @@ function processBody(p) {
   });
   html = html.replace(/<(p|li)>\s*<\/\1>\n?/g, '');
   // {{link:slug|anchor text}} → link if that post is published, plain text until then
-  html = html.replace(/\{\{link:([a-z0-9-]+)(?:\|([^}]+))?\}\}/g, (m, slug, text) => {
+  html = html.replace(/\{\{link:([a-z0-9-]+)(#[a-z0-9-]+)?(?:\|([^}]+))?\}\}/g, (m, slug, hash, text) => {
     const t = POSTS_BY_SLUG[slug];
     const label = text || (t ? t.title : slug.replace(/-/g, ' '));
-    return t && t.slug !== p.slug ? `<a href="${t.path}">${label}</a>` : label;
+    return t && t.slug !== p.slug ? `<a href="${t.path}${hash || ''}">${label}</a>` : (t && hash ? `<a href="${hash}">${label}</a>` : label);
   });
   html = html.replace(/<h([23])([^>]*)>([\s\S]*?)<\/h\1>/g, (m, lvl, attrs, inner) => {
     let id = (attrs.match(/id="([^"]+)"/) || [])[1] || slugify(inner);

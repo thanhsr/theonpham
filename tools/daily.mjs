@@ -19,8 +19,8 @@ const args = process.argv.slice(2);
 
 if (!fs.existsSync(PLAN)) { console.error('✗ queue/plan.json not found'); process.exit(1); }
 const plan = JSON.parse(fs.readFileSync(PLAN, 'utf8'));
-const written = plan.posts.filter((p) => p.status !== 'published' && fs.existsSync(path.join(POSTS, `${p.slug}.json`))).sort((a, b) => a.order - b.order);
-const left = plan.posts.filter((p) => p.status !== 'published').length;
+const written = plan.posts.filter((p) => p.status === 'planned' && fs.existsSync(path.join(POSTS, `${p.slug}.json`))).sort((a, b) => a.order - b.order);
+const left = plan.posts.filter((p) => p.status === 'planned').length;
 
 if (args.includes('--list')) {
   console.log(`Queue: ${written.length} written and ready, ${left} not yet published, ${plan.posts.length} in plan.`);
