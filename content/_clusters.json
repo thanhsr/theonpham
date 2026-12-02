@@ -511,6 +511,14 @@
               "priority": "Q",
               "book": "the-mind-lies",
               "status": "written"
+            },
+            {
+              "slug": "medical-spanish-phrases-for-nurses",
+              "title": "Medical Spanish Phrases for Nurses (with English)",
+              "focus_keyword": "medical spanish phrases for nurses",
+              "priority": "Q",
+              "book": "the-mind-lies",
+              "status": "written"
             }
           ]
         },
@@ -1221,6 +1229,14 @@
               "slug": "spanish-quotes-about-life",
               "title": "Spanish Quotes About Life (with English Meaning)",
               "focus_keyword": "spanish quotes about life",
+              "priority": "Q",
+              "book": "a-road-in-bloom",
+              "status": "written"
+            },
+            {
+              "slug": "spanish-quotes-about-love",
+              "title": "Spanish Quotes About Love (with English Meaning)",
+              "focus_keyword": "spanish quotes about love",
               "priority": "Q",
               "book": "a-road-in-bloom",
               "status": "written"
