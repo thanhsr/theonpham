@@ -166,6 +166,27 @@
               "status": "written"
             }
           ]
+        },
+        {
+          "name": "Translation & careers",
+          "posts": [
+            {
+              "slug": "how-to-become-a-spanish-translator",
+              "title": "How to Become a Spanish Translator: A Realistic Path",
+              "focus_keyword": "how to become a spanish translator",
+              "priority": "Q",
+              "book": "the-mind-lies",
+              "status": "written"
+            },
+            {
+              "slug": "translator-vs-interpreter",
+              "title": "Translator vs Interpreter: What Is the Difference?",
+              "focus_keyword": "translator vs interpreter",
+              "priority": "Q",
+              "book": "the-mind-lies",
+              "status": "written"
+            }
+          ]
         }
       ]
     },
