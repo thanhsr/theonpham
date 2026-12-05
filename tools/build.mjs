@@ -914,6 +914,37 @@ const notFound = () =>
     .replace('index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large', 'noindex, follow') +
   `<body>` + nav() + `<main id="main" class="site-main"><section class="page-head wrap" style="min-height:50vh"><span class="eyebrow">404</span><h1>This page has <em>wandered off</em>.</h1><p>Try the <a href="/blog/">blog</a> or go back <a href="/">home</a>.</p></section></main>` + footer();
 
+
+// /books/ — private link-in-bio page: noindex, not in the sitemap, not linked from anywhere on the site.
+const renderBooks = () => {
+  const cover = (b) => b.image.replace(/\._SL\d+_\./, '._SL600_.');
+  const cards = BOOKS.map((b) => `<article class="bk">
+  <a class="bk-img" href="${amazon(b.asin)}" target="_blank" rel="noopener" aria-label="${esc(b.short)} on Amazon"><img src="${cover(b)}" alt="${esc(b.name)} book cover" width="300" height="450" loading="eager" decoding="async"></a>
+  <div class="bk-txt"><h2>${esc(b.name)}</h2><a class="btn dark bk-buy" href="${amazon(b.asin)}" target="_blank" rel="noopener">Buy on Amazon</a></div>
+</article>`).join('\n');
+  return head({ title: 'Books by Theon Pham', description: 'Books by Theon Pham.', canonical: SITE.url + '/books/', image: SITE.defaultImage })
+    .replace('index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large', 'noindex, nofollow') +
+`<body class="books-page"><style>
+.books-page main{max-width:1080px;margin:0 auto;padding:clamp(1.5rem,5vw,4rem) 1.25rem}
+.bk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,3vw,2.5rem)}
+.bk{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1rem}
+.bk-img{display:block;width:100%;max-width:300px}
+.bk-img img{display:block;width:100%;height:auto;border-radius:3px 8px 8px 3px;box-shadow:0 18px 40px -16px rgba(40,25,5,.45)}
+.bk-txt{display:flex;flex-direction:column;align-items:center;gap:.9rem}
+.bk h2{font-family:var(--serif);font-weight:500;font-size:1.35rem;line-height:1.25;color:var(--ink)}
+@media (max-width:700px){
+  .bk-grid{grid-template-columns:1fr;gap:1.25rem}
+  .bk{flex-direction:row;align-items:center;text-align:left;gap:1rem;padding-bottom:1.25rem;border-bottom:1px solid var(--line)}
+  .bk:last-child{border-bottom:0}
+  .bk-img{width:38%;max-width:150px;flex:none}
+  .bk-txt{align-items:flex-start;gap:.7rem}
+  .bk h2{font-size:1.15rem}
+}
+</style><main id="main"><div class="bk-grid">
+${cards}
+</div></main></body></html>`;
+};
+
 // ---------- SEO checks (Rank Math style) ----------
 function seoReport(p) {
   const issues = [];
@@ -974,6 +1005,7 @@ write('feed.xml', feed(posts));
 write('404.html', notFound());
 write('privacy-policy/index.html', renderPrivacy());
 write('editorial-policy/index.html', renderEditorial());
+write('books/index.html', renderBooks());
 copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
 copyDir(path.join(ROOT, 'img'), path.join(OUT, 'img'));
 for (const f of ['favicon.ico', 'CNAME']) if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
