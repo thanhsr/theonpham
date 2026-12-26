@@ -72,10 +72,31 @@ const personNode = () => ({
   url: SITE.url + '/',
   image: { '@type': 'ImageObject', '@id': SITE.url + '/#personimage', url: abs(AUTHOR.image), caption: AUTHOR.name },
   jobTitle: AUTHOR.jobTitle,
-  hasOccupation: (AUTHOR.occupations || []).map((o) => ({
-    '@type': 'Occupation', name: o,
-    ...(o === 'Translator' ? { description: `English–Spanish translator with ${AUTHOR.experienceYears} years of experience`, skills: 'English–Spanish translation, Spanish grammar' } : {}),
-  })),
+  hasOccupation: (AUTHOR.occupations || []).map((o) => {
+    const details = {
+      Translator: {
+        description: `English–Spanish translator with ${AUTHOR.experienceYears} years of experience`,
+        skills: 'English–Spanish translation, Spanish grammar, bilingual editing, Latin American Spanish',
+      },
+      Author: {
+        description: 'Bilingual nonfiction author writing across Spanish learning, psychology, and everyday reflection',
+        skills: 'Writing, nonfiction publishing, cross-cultural communication',
+      },
+      Writer: {
+        description: 'Independent writer and reviewer covering psychology, philosophy, and clear everyday nonfiction',
+        skills: 'Writing, editing, research synthesis',
+      },
+      'Marketing & Sales Strategist': {
+        description: 'Background in marketing, sales, and persuasion psychology',
+        skills: 'Marketing, copywriting, sales, audience persuasion',
+      },
+      'Independent Researcher': {
+        description: 'Self-directed study across technology, economics, politics, trading, medicine (non-clinical), Buddhism, and Carl Jung',
+        skills: 'Technology, economics, politics, trading, systems thinking, Carl Jung, Buddhism',
+      },
+    };
+    return { '@type': 'Occupation', name: o, ...(details[o] || {}) };
+  }),
   hasCredential: (AUTHOR.credentials || []).map((cr) => ({
     '@type': 'EducationalOccupationalCredential', name: cr.name, credentialCategory: cr.category,
     recognizedBy: { '@type': 'Organization', name: cr.issuer, url: cr.issuerUrl },
@@ -777,7 +798,7 @@ function renderEditorial() {
 <p>This page explains how the articles on theonpham.com are written, checked and kept up to date. I want you to be able to trust what you read here, and to know exactly who is behind it.</p>
 
 <h2>Who writes this site</h2>
-<p>Every article is published by <a href="/">Theon Pham</a>, DELE-certified in Spanish (Instituto Cervantes) and an English–Spanish translator with ${AUTHOR.experienceYears} years of experience. He is the author of ${listJoin(BOOKS.map((b) => `<em>${esc(b.short)}</em>`))}. You can find my author profile on <a href="https://www.goodreads.com/author/show/73164463.Theon_Pham" target="_blank" rel="noopener me">Goodreads</a>.</p>
+<p>Every article is published by <a href="/">Theon Pham</a>, DELE-certified in Spanish (Instituto Cervantes) and an English–Spanish translator with ${AUTHOR.experienceYears} years of experience. Beyond translation, his background spans writing, marketing, technology, sales, economics, politics, trading, and independent reading in medicine, Buddhism, and Carl Jung — always speaking as a working writer and curious reader, never as a doctor, monk, or licensed clinician. He is the author of ${listJoin(BOOKS.map((b) => `<em>${esc(b.short)}</em>`))}. You can find my author profile on <a href="https://www.goodreads.com/author/show/73164463.Theon_Pham" target="_blank" rel="noopener me">Goodreads</a>.</p>
 
 <h2>How articles are written</h2>
 <ul>

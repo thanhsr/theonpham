@@ -4,7 +4,7 @@ export const SITE = {
   name: 'Theon Pham',
   tagline: 'Learning Spanish through words that mean something.',
   description:
-    'Theon Pham is a bilingual author and English–Spanish translator with ten years of experience. His books teach Spanish one sentence at a time, with natural Spanish and a note on real usage.',
+    'Theon Pham is a bilingual author, DELE-certified English–Spanish translator, and multidisciplinary writer with background across writing, marketing, technology, sales, medicine, economics, politics, trading, Buddhism, and Carl Jung.',
   locale: 'en_US',
   lang: 'en-US',
   twitter: '@theon_ph',
@@ -14,8 +14,14 @@ export const SITE = {
 export const AUTHOR = {
   slug: 'theon-pham',
   name: 'Theon Pham',
-  jobTitle: 'Bilingual Author & English–Spanish Translator',
-  occupations: ['Author', 'Translator'],
+  jobTitle: 'Bilingual Author, Translator & Multidisciplinary Writer',
+  occupations: [
+    'Author',
+    'Translator',
+    'Writer',
+    'Marketing & Sales Strategist',
+    'Independent Researcher',
+  ],
   knowsLanguage: ['en', 'es'],
   nativeLanguage: 'en',
   experienceYears: 10,
@@ -30,7 +36,7 @@ export const AUTHOR = {
   image: '/assets/theon.jpg',
   email: 'tecairam@gmail.com',
   shortBio:
-    'Theon Pham is a DELE-certified English–Spanish translator with ten years of experience. He writes bilingual books that teach Spanish one sentence at a time.',
+    'Theon Pham is a DELE-certified English–Spanish translator and bilingual author with ten years of experience. Beyond translation, he has spent years studying writing, marketing, technology, sales, medicine, economics, politics, trading, Buddhism, and Carl Jung — writing as a curious generalist, never a doctor or teacher.',
   knowsAbout: [
     'English–Spanish translation',
     'Spanish language',
@@ -38,6 +44,17 @@ export const AUTHOR = {
     'Spanish for learners',
     'Bilingual reading',
     'Latin American Spanish',
+    'Nonfiction writing',
+    'Marketing & persuasion',
+    'Sales',
+    'Technology & web systems',
+    'Economics & markets',
+    'Politics & systems thinking',
+    'Trading & risk',
+    'Medicine (independent study, non-clinical)',
+    'Psychology & human behavior',
+    'Carl Jung',
+    'Buddhism & contemplative philosophy',
   ],
   sameAs: [
     'https://www.goodreads.com/author/show/73164463.Theon_Pham',
